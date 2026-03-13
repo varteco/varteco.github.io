@@ -1,0 +1,156 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    AISHA BEAUTY BACKEND - QUICK START                      ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+🎯 THE 4-STEP START
+
+Step 1: Start MongoDB
+────────────────────
+Run in Terminal 1:
+  mongod
+
+OR use Docker:
+  docker run -d -p 27017:27017 --name mongodb mongo
+
+
+Step 2: Start Backend Server
+────────────────────────────
+Run in Terminal 2:
+  cd /home/scorpion/backend
+  npm run dev
+
+Expected Output:
+  Server running on http://localhost:5000
+  Environment: development
+
+
+Step 3: (Optional) Add Sample Data
+──────────────────────────────────
+Run in Terminal 3:
+  cd /home/scorpion/backend
+  node seed.js
+
+Creates:
+  - 6 sample products
+  - 3 sample orders
+
+
+Step 4: Test the API
+────────────────────
+In Terminal 1, run:
+  curl http://localhost:5000/api/health
+  curl http://localhost:5000/api/products
+
+
+🔌 KEY API ENDPOINTS
+
+Products
+  GET    /api/products           → List all
+  POST   /api/products           → Create
+  PUT    /api/products/:id       → Update
+  DELETE /api/products/:id       → Delete
+
+Orders
+  GET    /api/orders             → List all
+  POST   /api/orders             → Create
+  PATCH  /api/orders/:id         → Change status
+
+Admin
+  GET    /api/admin/stats        → Dashboard data
+  GET    /api/admin/orders       → All orders
+
+
+🌐 FRONTEND INTEGRATION
+
+Open in browser:
+  /home/scorpion/frontend/index.html        (Store)
+  /home/scorpion/frontend/admin.html        (Admin)
+
+Frontend will automatically call:
+  http://localhost:5000/api/products
+  http://localhost:5000/api/admin/orders
+  http://localhost:5000/api/admin/stats
+
+
+🔧 CONFIGURATION
+
+File: /home/scorpion/backend/.env
+
+  MONGODB_URI=mongodb://localhost:27017/aisha_beauty
+  NODE_ENV=development
+  PORT=5000
+  CORS_ORIGIN=http://localhost:3000
+
+To change port:
+  1. Edit .env (PORT=...)
+  2. Restart server
+  3. Update frontend API calls if needed
+
+
+📁 PROJECT STRUCTURE
+
+backend/
+├── server.js                 ← Main app
+├── .env                      ← Config
+├── package.json              ← Dependencies
+├── config/database.js        ← MongoDB setup
+├── models/
+│   ├── Product.js            ← Product schema
+│   └── Order.js              ← Order schema
+├── routes/
+│   ├── products.js           ← Product API
+│   ├── orders.js             ← Order API
+│   └── admin.js              ← Admin API
+├── middleware/
+│   └── errorHandler.js       ← Error handler
+└── seed.js                   ← Sample data
+
+
+📚 DOCUMENTATION
+
+README.md              → Full project overview
+API_REFERENCE.md       → Complete API docs
+DEPLOYMENT.md          → Production guide
+QUICK_START.txt        ← This file
+
+
+🐛 TROUBLESHOOTING
+
+MongoDB not connecting?
+  → Check: mongod is running
+  → Check: MONGODB_URI in .env
+
+Port 5000 already in use?
+  → Change PORT in .env to 5001
+  → Restart backend
+
+CORS errors in browser?
+  → Update CORS_ORIGIN in .env
+  → Must match frontend domain exactly
+
+Products not loading?
+  → Check: Backend is running (npm run dev)
+  → Check: MongoDB is connected
+  → Check: Browser console for errors
+
+
+✅ WORKING CHECK
+
+Backend working? Run:
+  curl http://localhost:5000/api/health
+  Expected: {"message":"Server is running"}
+
+Products in DB? Run:
+  curl http://localhost:5000/api/products
+  Expected: Array of products (if seeded)
+
+
+🚀 READY TO USE
+
+Backend: ✓ Created
+API:     ✓ 12 endpoints
+DB:      ✓ MongoDB ready
+Docs:    ✓ Complete
+Sample:  ✓ Included
+
+Next: Start MongoDB and run "npm run dev"
